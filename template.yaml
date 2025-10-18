@@ -1,0 +1,26 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Desafio DIO CloudFormation - Cria uma fila SQS simples'
+
+Parameters:
+  QueueName:
+    Type: String
+    Description: Nome da Fila SQS
+    Default: minha-fila-desafio-dio
+
+Resources:
+  # Define o recurso da Fila SQS
+  LabQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Ref QueueName
+
+Outputs:
+  # O 'Ref' de uma fila SQS retorna a URL dela
+  QueueURL:
+    Value: !Ref LabQueue
+    Description: URL da fila SQS criada
+  
+  # O 'GetAtt .QueueName' retorna o nome da fila
+  QueueNameOut:
+    Value: !GetAtt LabQueue.QueueName
+    Description: Nome da fila SQS criada
